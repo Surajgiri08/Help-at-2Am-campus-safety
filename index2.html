@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help at 2 A.M. | Campus Emergency Help & Incident Reporting - Lovely Professional University</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Leaflet CSS for Campus Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="night-theme">
+
+  <!-- Ambient Stars & Glow Background Canvas -->
+  <div class="sky-background">
+    <div class="stars-layer stars-1"></div>
+    <div class="stars-layer stars-2"></div>
+    <div class="stars-layer stars-3"></div>
+    <div class="aurora-glow"></div>
+  </div>
+
+  <!-- Top Emergency Ticker Bar -->
+  <div class="top-status-bar">
+    <div class="status-container">
+      <div class="status-left">
+        <span class="live-pulse"></span>
+        <span class="status-badge"><i class="fa-solid fa-tower-broadcast"></i> 24/7 CAMPUS DISPATCH ONLINE</span>
+        <span class="ticker-text"><i class="fa-regular fa-clock"></i> Current Campus Time: <strong id="liveClock">02:00:00 AM</strong> (Night Vigil Active)</span>
+      </div>
+      <div class="status-right">
+        <span class="speed-dial"><i class="fa-solid fa-phone-volume"></i> Emergency Toll-Free: <strong>1800-102-4431</strong> / <strong>+91-1824-501227</strong></span>
+        <button class="sound-toggle-btn" id="soundToggleBtn" title="Toggle Audio Feedback">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Poster Header / Hero Banner -->
+  <header class="poster-header" id="homeHeader">
+    <div class="header-overlay"></div>
+    
+    <!-- Header Top Row: Branding, Main Title, Safe Campus Slogan -->
+    <div class="header-top-row">
+      <!-- Left: LPU Branding -->
+      <div class="lpu-brand">
+        <div class="lpu-crest">
+          <svg viewBox="0 0 100 100" class="lpu-crest-svg">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <circle cx="50" cy="50" r="41" fill="#ea580c"/>
+            <!-- Sunburst Rays -->
+            <g fill="#fef08a">
+              <path d="M50 14 L53 26 L47 26 Z"/>
+              <path d="M50 86 L53 74 L47 74 Z"/>
+              <path d="M14 50 L26 53 L26 47 Z"/>
+              <path d="M86 50 L74 53 L74 47 Z"/>
+              <path d="M24 24 L34 32 L30 36 Z"/>
+              <path d="M76 76 L66 68 L70 64 Z"/>
+              <path d="M76 24 L68 34 L64 30 Z"/>
+              <path d="M24 76 L32 66 L36 70 Z"/>
+            </g>
+            <circle cx="50" cy="50" r="22" fill="#d97706"/>
+            <path d="M38 42 L62 42 L62 46 L38 46 Z" fill="#ffffff"/>
+            <path d="M38 49 L58 49 L58 53 L38 53 Z" fill="#ffffff"/>
+            <path d="M38 56 L54 56 L54 60 L38 60 Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="lpu-brand-text">
+          <span class="lpu-acronym">LPU</span>
+          <span class="lpu-fullname">Lovely Professional University</span>
+          <span class="lpu-tagline">Transforming Education, Transforming India</span>
+        </div>
+      </div>
+
+      <!-- Center: Main Title Block -->
+      <div class="hero-title-block">
+        <div class="sparkles-container">
+          <span class="sparkle sp-1">✦</span>
+          <span class="sparkle sp-2">✨</span>
+          <span class="sparkle sp-3">✧</span>
+        </div>
+        <h1 class="main-glow-title">
+          Help at <span class="highlight-time">2 A.M.</span>
+        </h1>
+        <h2 class="main-glow-subtitle">Campus Emergency Help & Incident Reporting</h2>
+        <p class="handwritten-tagline">Because help shouldn't wait...</p>
+      </div>
+
+      <!-- Right: Moon & Slogan -->
+      <div class="slogan-block">
+        <div class="crescent-moon">
+          <div class="moon-body"></div>
+          <div class="moon-glow"></div>
+          <div class="moon-stars">
+            <span class="m-star ms-1">★</span>
+            <span class="m-star ms-2">✦</span>
+            <span class="m-star ms-3">★</span>
+          </div>
+        </div>
+        <div class="slogan-text">
+          <span class="slogan-line-1">Safe Campus</span>
+          <span class="slogan-line-2">Stronger You <i class="fa-solid fa-heart white-heart"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architectural Campus Skyline Silhouette Illustration -->
+    <div class="campus-skyline-silhouette">
+      <div class="skyline-buildings"></div>
+      <div class="lamp-posts-glow">
+        <div class="lamp lamp-1"><div class="lamp-light"></div></div>
+        <div class="lamp lamp-2"><div class="lamp-light"></div></div>
+        <div class="lamp lamp-3"><div class="lamp-light"></div></div>
+        <div class="lamp lamp-4"><div class="lamp-light"></div></div>
+      </div>
+    </div>
+
+    <!-- Navigation & Quick Banner Ribbon (Matching Image) -->
+    <div class="quick-banner-ribbon">
+      <div class="ribbon-content">
+        <div class="ribbon-intro">
+          <div class="shield-badge-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <p class="ribbon-desc">
+            A one-stop platform to get help, report incidents and stay safe on campus — <strong>anytime, anywhere.</strong>
+          </p>
+        </div>
+        
+        <div class="ribbon-quick-actions">
+          <a href="#emergencySection" class="ribbon-btn btn-emergency">
+            <span class="btn-icon"><i class="fa-solid fa-shield-heart"></i></span>
+            <span class="btn-label">Emergency Services</span>
+          </a>
+          <a href="#directorySection" class="ribbon-btn btn-directory">
+            <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
+            <span class="btn-label">Contact Directory</span>
+          </a>
+          <a href="#reportSection" class="ribbon-btn btn-report">
+            <span class="btn-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <span class="btn-label">Report Incident</span>
+          </a>
+          <a href="#locationSection" class="ribbon-btn btn-location">
+            <span class="btn-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <span class="btn-label">Find Your Location</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- MAIN CONTAINER: 8 Sections Structured in 2-Column Infographic Grid matching image -->
+  <main class="infographic-main">
+    <div class="grid-container">
+
+      <!-- ==============================================
+           CARD 1: HOME PAGE
+           ============================================== -->
+      <section class="info-card card-1" id="homeSection">
+        <div class="card-header-bar">
+          <div class="number-badge">1</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Home Page</h2>
+            <p class="card-subtitle">The first screen you see when you visit the website.</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            It introduces the purpose of the platform and gives you quick access to all important services like emergency help, contact directory, incident reporting and location assistance.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> Clear and simple design</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Quick access to all services</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Easy navigation menu</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Works on mobile and desktop</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Laptop Mockup Display as in Picture -->
+          <div class="laptop-mockup-wrapper">
+            <div class="laptop-device">
+              <div class="laptop-screen">
+                <div class="mini-app-header">
+                  <div class="mini-brand">
+                    <span class="mini-crest">☀️</span>
+                    <span class="mini-lpu-txt">LPU Help at 2 A.M.</span>
+                  </div>
+                  <div class="mini-night-indicator">
+                    <i class="fa-solid fa-moon"></i> 02:00 AM
+                  </div>
+                </div>
+                
+                <div class="mini-hero-content">
+                  <h3 class="mini-hero-title">Help at <span class="gold-text">2 A.M.</span></h3>
+                  <p class="mini-hero-subtitle">Campus Emergency Help & Incident Reporting</p>
+                  
+                  <button class="mini-cta-btn" id="heroGetHelpBtn">
+                    Get Help Now <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+
+                  <div class="mini-service-grid">
+                    <div class="mini-card" onclick="document.getElementById('emergencySection').scrollIntoView({behavior:'smooth'})">
+                      <i class="fa-solid fa-shield-heart mini-ic-red"></i>
+                      <span>Emergency Services</span>
+                    </div>
+                    <div class="mini-card" onclick="document.getElementById('directorySection').scrollIntoView({behavior:'smooth'})">
+                      <i class="fa-solid fa-address-book mini-ic-blue"></i>
+                      <span>Contact Directory</span>
+                    </div>
+                    <div class="mini-card" onclick="document.getElementById('reportSection').scrollIntoView({behavior:'smooth'})">
+                      <i class="fa-solid fa-triangle-exclamation mini-ic-amber"></i>
+                      <span>Report Incident</span>
+                    </div>
+                    <div class="mini-card" onclick="document.getElementById('locationSection').scrollIntoView({behavior:'smooth'})">
+                      <i class="fa-solid fa-map-location-dot mini-ic-green"></i>
+                      <span>Find Your Location</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base">
+                <div class="laptop-notch"></div>
+              </div>
+            </div>
+            <div class="laptop-glow-reflection"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 2: LOGIN / REGISTER PAGE
+           ============================================== -->
+      <section class="info-card card-2" id="loginSection">
+        <div class="card-header-bar">
+          <div class="number-badge">2</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Login / Register Page</h2>
+            <p class="card-subtitle">Create your account or log in to access all features.</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            This helps you securely access your personalized services. You can log in with your email or roll number, register a new account, and even recover your password if needed.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> Secure login / registration</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Use LPU email or roll number</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Remember me option</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Password recovery</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Login / Register Card matching screenshot -->
+          <div class="auth-card-widget" id="authWidget">
+            <div class="auth-header">
+              <div class="auth-crest">
+                <svg viewBox="0 0 100 100" class="auth-crest-svg">
+                  <circle cx="50" cy="50" r="42" fill="#ea580c"/>
+                  <circle cx="50" cy="50" r="22" fill="#f59e0b"/>
+                </svg>
+              </div>
+              <div class="auth-title-txt">
+                <span class="auth-lpu">LPU</span>
+                <span class="auth-app-name">Help at <strong class="gold-text">2 A.M.</strong></span>
+              </div>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="auth-tabs">
+              <button class="auth-tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+              <button class="auth-tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form" onsubmit="handleLoginSubmit(event)">
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-regular fa-user input-icon"></i>
+                  <input type="text" id="loginIdentifier" placeholder="Email / Roll Number" required value="12104523@lpu.in">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="loginPassword" placeholder="Password" required value="password123">
+                  <button type="button" class="pw-peek-btn" onclick="togglePasswordVisibility('loginPassword')">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-row-options">
+                <label class="remember-label">
+                  <input type="checkbox" id="rememberMe" checked>
+                  <span class="custom-chk"></span>
+                  Remember me
+                </label>
+                <a href="javascript:void(0)" class="forgot-link" onclick="openForgotPasswordModal()">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Login</button>
+
+              <div class="auth-footer-text">
+                Don't have an account? <a href="javascript:void(0)" onclick="switchAuthTab('register')">Register</a>
+              </div>
+            </form>
+
+            <!-- Register Form (hidden by default) -->
+            <form id="registerForm" class="auth-form hidden" onsubmit="handleRegisterSubmit(event)">
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-regular fa-id-badge input-icon"></i>
+                  <input type="text" id="regFullName" placeholder="Full Student Name" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-regular fa-envelope input-icon"></i>
+                  <input type="email" id="regEmail" placeholder="LPU Email (@lpu.in)" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-hashtag input-icon"></i>
+                  <input type="text" id="regRollNo" placeholder="LPU Registration / Roll Number" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="regPassword" placeholder="Create Strong Password" required>
+                </div>
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Create Account</button>
+
+              <div class="auth-footer-text">
+                Already registered? <a href="javascript:void(0)" onclick="switchAuthTab('login')">Login</a>
+              </div>
+            </form>
+
+            <!-- Logged-in Profile Banner (shows when authenticated) -->
+            <div id="loggedInBanner" class="logged-in-banner hidden">
+              <div class="user-avatar-badge">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <div class="user-details">
+                <div class="user-name" id="userNameDisplay">Sahil Kumar</div>
+                <div class="user-meta" id="userMetaDisplay">Roll: 12104523 • Hostel BH-4</div>
+              </div>
+              <button class="logout-btn" onclick="handleLogout()" title="Sign Out">
+                <i class="fa-solid fa-right-from-bracket"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 3: EMERGENCY SERVICES
+           ============================================== -->
+      <section class="info-card card-3" id="emergencySection">
+        <div class="card-header-bar">
+          <div class="number-badge">3</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Emergency Services</h2>
+            <p class="card-subtitle">Get instant help from campus and local emergency services.</p>
+          </div>
+          <div class="header-corner-icon">
+            <i class="fa-solid fa-bell gold-glow-icon"></i>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            Find the right help quickly in critical situations. This section provides direct contact options for ambulance, police, fire brigade, health centre and other important services.
+          </p>
+
+          <div class="emergency-two-col">
+            <!-- Mental Health & Counselling Callout (Left) -->
+            <div class="mental-health-box">
+              <div class="mh-header">
+                <span class="mh-star-icon">🌟</span>
+                <h4 class="mh-title">Feeling stressed?</h4>
+              </div>
+              <p class="mh-body">
+                You're not alone. Reach out for mental health support and counselling. Talk to your roommate, a trusted friend, or join the campus support group. It's okay to ask for help.
+              </p>
+              <div class="mh-quote">
+                You can also connect with other students who are going through the same feelings.
+              </div>
+              
+              <div class="mh-actions">
+                <button class="mh-btn" onclick="triggerMentalHealthSupport()">
+                  <i class="fa-solid fa-headset"></i> 24/7 Student Counselling Line
+                </button>
+              </div>
+
+              <div class="mh-illustration-deco">
+                <div class="support-avatar-group">
+                  <div class="avatar-bubble av-1"><i class="fa-solid fa-user-graduate"></i></div>
+                  <div class="avatar-bubble av-2"><i class="fa-solid fa-heart-pulse"></i></div>
+                  <div class="avatar-bubble av-3"><i class="fa-solid fa-user-doctor"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Emergency Services Buttons (Right) -->
+            <div class="emergency-quad-grid">
+              <!-- 1. Ambulance -->
+              <div class="emergency-action-card card-ambulance" onclick="triggerEmergencyCall('ambulance', 'Ambulance - Medical Emergency', '108 / +91-1824-501227')">
+                <div class="emerg-icon-box bg-red">
+                  <i class="fa-solid fa-truck-medical"></i>
+                </div>
+                <div class="emerg-title-line">Ambulance</div>
+                <div class="emerg-sub-line">Medical Emergency</div>
+                <span class="emerg-call-pill"><i class="fa-solid fa-phone"></i> Dial 108 / Desk</span>
+              </div>
+
+              <!-- 2. Police -->
+              <div class="emergency-action-card card-police" onclick="triggerEmergencyCall('police', 'Police - Security Emergency', '112 / +91-1824-517000')">
+                <div class="emerg-icon-box bg-blue">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="emerg-title-line">Police</div>
+                <div class="emerg-sub-line">Security Emergency</div>
+                <span class="emerg-call-pill"><i class="fa-solid fa-phone"></i> Dial 112 / PCR</span>
+              </div>
+
+              <!-- 3. Health Centre -->
+              <div class="emergency-action-card card-health" onclick="triggerEmergencyCall('health', 'Health Centre - Medical Assistance', '+91-1824-517100')">
+                <div class="emerg-icon-box bg-green">
+                  <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <div class="emerg-title-line">Health Centre</div>
+                <div class="emerg-sub-line">Medical Assistance</div>
+                <span class="emerg-call-pill"><i class="fa-solid fa-phone"></i> Uni-Hospital</span>
+              </div>
+
+              <!-- 4. Fire Brigade -->
+              <div class="emergency-action-card card-fire" onclick="triggerEmergencyCall('fire', 'Fire Brigade - Fire Emergency', '101 / +91-1824-517200')">
+                <div class="emerg-icon-box bg-orange">
+                  <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="emerg-title-line">Fire Brigade</div>
+                <div class="emerg-sub-line">Fire Emergency</div>
+                <span class="emerg-call-pill"><i class="fa-solid fa-phone"></i> Dial 101</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 4: CONTACT DIRECTORY
+           ============================================== -->
+      <section class="info-card card-4" id="directorySection">
+        <div class="card-header-bar">
+          <div class="number-badge">4</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Contact Directory</h2>
+            <p class="card-subtitle">Find important campus contacts in one place.</p>
+          </div>
+          <div class="header-corner-icon">
+            <i class="fa-solid fa-phone-volume gold-glow-icon"></i>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            Get quick access to key contacts like hostel warden, assistant warden, security control room, and emergency helplines. You can search, filter, and directly call whenever number you need.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> Search and filter contacts</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Quick call options</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Important campus numbers</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Organized and easy to use</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Contact Directory Widget matching image -->
+          <div class="directory-widget">
+            <!-- Search bar -->
+            <div class="dir-search-wrap">
+              <i class="fa-solid fa-magnifying-glass search-ic"></i>
+              <input type="text" id="contactSearchInput" placeholder="Search contacts..." oninput="handleContactSearch(this.value)">
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="dir-filter-pills" id="contactFilterPills">
+              <button class="filter-pill active" onclick="filterContacts('all', this)">All</button>
+              <button class="filter-pill" onclick="filterContacts('warden', this)">Warden</button>
+              <button class="filter-pill" onclick="filterContacts('security', this)">Security</button>
+              <button class="filter-pill" onclick="filterContacts('health', this)">Health Centre</button>
+              <button class="filter-pill" onclick="filterContacts('helpline', this)">Helplines</button>
+            </div>
+
+            <!-- Contact List Items -->
+            <div class="contact-list" id="contactListContainer">
+              <!-- Contact item 1: Hostel Warden -->
+              <div class="contact-item" data-category="warden">
+                <div class="contact-avatar warden-av">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="contact-info">
+                  <div class="contact-name">Hostel Warden</div>
+                  <div class="contact-number">+9984211777</div>
+                </div>
+                <button class="call-action-btn" onclick="triggerDirectDial('Hostel Warden', '+9984211777')">
+                  Call
+                </button>
+              </div>
+
+              <!-- Contact item 2: Assistant Warden -->
+              <div class="contact-item" data-category="warden">
+                <div class="contact-avatar asst-warden-av">
+                  <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="contact-info">
+                  <div class="contact-name">Assistant Warden</div>
+                  <div class="contact-number">+01824-517000</div>
+                </div>
+                <button class="call-action-btn" onclick="triggerDirectDial('Assistant Warden', '+01824-517000')">
+                  Call
+                </button>
+              </div>
+
+              <!-- Contact item 3: Security Control Room -->
+              <div class="contact-item" data-category="security">
+                <div class="contact-avatar security-av">
+                  <i class="fa-solid fa-shield-cat"></i>
+                </div>
+                <div class="contact-info">
+                  <div class="contact-name">Security Control Room</div>
+                  <div class="contact-number">+01824-517000</div>
+                </div>
+                <button class="call-action-btn" onclick="triggerDirectDial('Security Control Room', '+01824-517000')">
+                  Call
+                </button>
+              </div>
+
+              <!-- Contact item 4: Emergency Helpline -->
+              <div class="contact-item" data-category="helpline">
+                <div class="contact-avatar emerg-av">
+                  <i class="fa-solid fa-phone-flip"></i>
+                </div>
+                <div class="contact-info">
+                  <div class="contact-name">Emergency Helpline</div>
+                  <div class="contact-number">+01824-501227</div>
+                </div>
+                <button class="call-action-btn" onclick="triggerDirectDial('Emergency Helpline', '+01824-501227')">
+                  Call
+                </button>
+              </div>
+
+              <!-- Contact item 5: Uni-Hospital / Health Centre -->
+              <div class="contact-item" data-category="health">
+                <div class="contact-avatar health-av">
+                  <i class="fa-solid fa-hospital-user"></i>
+                </div>
+                <div class="contact-info">
+                  <div class="contact-name">Campus Health Centre / Uni-Hospital</div>
+                  <div class="contact-number">+01824-517100</div>
+                </div>
+                <button class="call-action-btn" onclick="triggerDirectDial('Campus Health Centre', '+01824-517100')">
+                  Call
+                </button>
+              </div>
+
+              <!-- Contact item 6: Women Safety Helpline -->
+              <div class="contact-item" data-category="helpline">
+                <div class="contact-avatar women-av">
+                  <i class="fa-solid fa-person-shelter"></i>
+                </div>
+                <div class="contact-info">
+                  <div class="contact-name">Women Safety & Anti-Ragging Cell</div>
+                  <div class="contact-number">1800-180-5522</div>
+                </div>
+                <button class="call-action-btn" onclick="triggerDirectDial('Women Safety & Anti-Ragging Cell', '1800-180-5522')">
+                  Call
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 5: REPORT INCIDENT
+           ============================================== -->
+      <section class="info-card card-5" id="reportSection">
+        <div class="card-header-bar">
+          <div class="number-badge">5</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Report Incident</h2>
+            <p class="card-subtitle">Inform about any safety or campus issue.</p>
+          </div>
+          <div class="header-corner-icon">
+            <i class="fa-solid fa-shield-virus gold-glow-icon"></i>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            You can report harassment, violence, or any other incident. Choose a category, add details, attach photos (optional), and track the status of your report.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> Incident type selection</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Detailed description</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Optional photo upload</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Track the status of your report</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Incident Form matching mockup -->
+          <div class="incident-form-box">
+            <div class="form-title-bar">
+              <h3 class="form-title">Report an Incident</h3>
+              <span class="secure-badge"><i class="fa-solid fa-lock"></i> Encrypted Submission</span>
+            </div>
+
+            <form id="incidentReportForm" onsubmit="handleIncidentSubmit(event)">
+              <div class="form-field-group">
+                <label for="incidentType">Incident Type <span class="req-star">*</span></label>
+                <div class="select-wrapper">
+                  <select id="incidentType" required>
+                    <option value="" disabled selected>Select Type</option>
+                    <option value="Harassment / Bullying">Harassment / Bullying</option>
+                    <option value="Ragging / Threat">Ragging / Threat</option>
+                    <option value="Medical Emergency">Medical Emergency</option>
+                    <option value="Theft / Lost Item">Theft / Lost Item</option>
+                    <option value="Suspicious Activity">Suspicious Activity</option>
+                    <option value="Infrastructure / Electrical Issue">Infrastructure / Electrical Issue</option>
+                    <option value="Noise / Disturbance at Night">Noise / Disturbance at Night</option>
+                    <option value="Other Safety Concern">Other Safety Concern</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-chevron"></i>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <label for="incidentLocation">Campus Location / Block <span class="req-star">*</span></label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-map-pin input-icon"></i>
+                  <input type="text" id="incidentLocation" placeholder="e.g. Block 34, Hostel BH-4, Uni-Mall, Central Library" required value="Block 34, Near Gate 2">
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <label for="incidentDesc">Description <span class="req-star">*</span></label>
+                <textarea id="incidentDesc" rows="3" placeholder="What happened? Please provide clear details..." required></textarea>
+              </div>
+
+              <!-- Upload Photo Section -->
+              <div class="form-field-group">
+                <label>Upload Photo (optional)</label>
+                <div class="photo-upload-row">
+                  <label class="custom-file-upload">
+                    <input type="file" id="incidentPhoto" accept="image/*" onchange="handlePhotoSelect(event)">
+                    <span class="file-btn-text"><i class="fa-solid fa-folder-open"></i> Choose File</span>
+                  </label>
+                  <span class="file-name-display" id="fileNameDisplay">No file chosen</span>
+                  
+                  <button type="button" class="camera-btn" onclick="document.getElementById('incidentPhoto').click()" title="Attach Photo or Take Snapshot">
+                    <i class="fa-solid fa-camera"></i>
+                  </button>
+                </div>
+
+                <!-- Image Preview Area -->
+                <div id="imagePreviewBox" class="image-preview-box hidden">
+                  <img id="previewImg" src="" alt="Upload Preview">
+                  <button type="button" class="remove-img-btn" onclick="removeSelectedPhoto()">
+                    <i class="fa-solid fa-xmark"></i> Remove
+                  </button>
+                </div>
+              </div>
+
+              <!-- Anonymous Toggle -->
+              <div class="anon-toggle-row">
+                <label class="anon-switch-label">
+                  <input type="checkbox" id="anonCheck">
+                  <span class="toggle-slider"></span>
+                  <span class="anon-label-txt"><i class="fa-solid fa-user-secret"></i> Keep my identity anonymous</span>
+                </label>
+              </div>
+
+              <button type="submit" class="submit-report-btn">
+                <i class="fa-solid fa-paper-plane"></i> Submit Report
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 6: FIND YOUR LOCATION
+           ============================================== -->
+      <section class="info-card card-6" id="locationSection">
+        <div class="card-header-bar">
+          <div class="number-badge">6</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Find Your Location</h2>
+            <p class="card-subtitle">Share your live location or find nearby help.</p>
+          </div>
+          <div class="header-corner-icon">
+            <i class="fa-solid fa-location-crosshairs gold-glow-icon"></i>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            Locate yourself on the campus map and find nearby assistance like health centre, security or emergency points. With your permission, the website can help identify your location for faster support.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> Live location sharing (with permission)</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Campus map with nearby services</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Find nearest help quickly</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Campus Map & Location Widget matching picture -->
+          <div class="location-widget">
+            <div class="map-frame-wrapper">
+              <!-- Top Map Header Tag -->
+              <div class="map-header-badge">
+                <i class="fa-solid fa-graduation-cap"></i> LPU Campus
+              </div>
+
+              <!-- Navigation Compass -->
+              <div class="compass-nav-btn" title="Campus North">
+                <i class="fa-solid fa-location-arrow"></i>
+              </div>
+
+              <!-- Live Interactive Map Container -->
+              <div id="campusMapContainer" class="campus-map-box">
+                <!-- Leaflet map mounted here -->
+              </div>
+
+              <!-- Location Controls Overlay -->
+              <div class="map-controls-row">
+                <button class="map-ctrl-btn" onclick="centerOnCampus()" title="Center on LPU Campus">
+                  <i class="fa-solid fa-building-columns"></i> LPU Overview
+                </button>
+                <button class="map-ctrl-btn active" id="btnLiveLocate" onclick="locateUserPosition()">
+                  <i class="fa-solid fa-crosshairs"></i> Locate Me (GPS)
+                </button>
+                <button class="map-ctrl-btn highlight" onclick="shareLocationWithSecurity()">
+                  <i class="fa-solid fa-share-nodes"></i> Share Live Location
+                </button>
+              </div>
+            </div>
+
+            <!-- Nearest Services List as in mockup -->
+            <div class="nearest-services-panel">
+              <h4 class="nearest-title">Nearest Services</h4>
+              
+              <div class="nearest-list">
+                <div class="nearest-item" onclick="focusMapPOI('health')">
+                  <div class="nearest-left">
+                    <span class="poi-dot dot-orange"><i class="fa-solid fa-house-medical"></i></span>
+                    <span class="poi-name">Health Centre</span>
+                  </div>
+                  <span class="poi-time">2 min</span>
+                </div>
+
+                <div class="nearest-item" onclick="focusMapPOI('security')">
+                  <div class="nearest-left">
+                    <span class="poi-dot dot-blue"><i class="fa-solid fa-shield-halved"></i></span>
+                    <span class="poi-name">Security Room</span>
+                  </div>
+                  <span class="poi-time">4 min</span>
+                </div>
+
+                <div class="nearest-item" onclick="focusMapPOI('emergency')">
+                  <div class="nearest-left">
+                    <span class="poi-dot dot-red"><i class="fa-solid fa-truck-medical"></i></span>
+                    <span class="poi-name">Emergency</span>
+                  </div>
+                  <span class="poi-time">5 min</span>
+                </div>
+              </div>
+
+              <div class="location-status-badge" id="locationStatusBadge">
+                <i class="fa-solid fa-circle-check text-green"></i> 
+                <span>GPS Ready • Coordinates: <strong>31.2536° N, 75.7037° E</strong> (LPU Phagwara)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 7: INCIDENT HISTORY
+           ============================================== -->
+      <section class="info-card card-7" id="historySection">
+        <div class="card-header-bar">
+          <div class="number-badge">7</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">Incident History</h2>
+            <p class="card-subtitle">View your past reports and their status.</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            Check the details of your previously reported incidents. You can see the current status (In progress, resolved) and get updates whenever there is a change.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> View past incidents</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Track current status</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Detailed reports</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Organized history</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Incident Tracker Widget matching image -->
+          <div class="history-widget">
+            <div class="history-header-bar">
+              <h3 class="history-title">My Reports</h3>
+              <span class="reports-count-pill" id="reportsCountBadge">3 Reports</span>
+            </div>
+
+            <!-- Filter tabs: All, In Progress, Resolved -->
+            <div class="history-tabs">
+              <button class="h-tab active" onclick="filterHistoryReports('all', this)">All</button>
+              <button class="h-tab" onclick="filterHistoryReports('in-progress', this)">In Progress</button>
+              <button class="h-tab" onclick="filterHistoryReports('resolved', this)">Resolved</button>
+            </div>
+
+            <!-- Reports List -->
+            <div class="reports-items-list" id="reportsItemsList">
+              <!-- Item 1: Harassment Report (In Progress - Yellow) -->
+              <div class="report-row-card" data-status="in-progress" onclick="openReportDetailsModal('INC-8941')">
+                <div class="report-icon-box ic-harassment">
+                  <i class="fa-solid fa-heart-crack"></i>
+                </div>
+                <div class="report-meta-info">
+                  <div class="report-headline">Harassment Report</div>
+                  <div class="report-subline">Oct 14, 2024 • Block 34 Corridor</div>
+                </div>
+                <div class="report-status-badge badge-in-progress">
+                  In Progress
+                </div>
+              </div>
+
+              <!-- Item 2: Lost Item (Resolved - Green) -->
+              <div class="report-row-card" data-status="resolved" onclick="openReportDetailsModal('INC-8930')">
+                <div class="report-icon-box ic-lost">
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="report-meta-info">
+                  <div class="report-headline">Lost Item</div>
+                  <div class="report-subline">Oct 12, 2024 • Central Library 2nd Floor</div>
+                </div>
+                <div class="report-status-badge badge-resolved">
+                  Resolved
+                </div>
+              </div>
+
+              <!-- Item 3: Medical Emergency (Resolved - Green) -->
+              <div class="report-row-card" data-status="resolved" onclick="openReportDetailsModal('INC-8902')">
+                <div class="report-icon-box ic-medical">
+                  <i class="fa-solid fa-suitcase-medical"></i>
+                </div>
+                <div class="report-meta-info">
+                  <div class="report-headline">Medical Emergency</div>
+                  <div class="report-subline">Oct 05, 2024 • Hostel BH-3 Room 204</div>
+                </div>
+                <div class="report-status-badge badge-resolved">
+                  Resolved
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==============================================
+           CARD 8: ABOUT / HELP & SUPPORT
+           ============================================== -->
+      <section class="info-card card-8" id="aboutSection">
+        <div class="card-header-bar">
+          <div class="number-badge">8</div>
+          <div class="header-titles">
+            <h2 class="card-main-title">About / Help & Support</h2>
+            <p class="card-subtitle">Learn more or get assistance if needed.</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="card-description">
+            This section gives you information about the project, answers common questions and provides support contacts if you face any issues while using the website.
+          </p>
+
+          <div class="features-list-box">
+            <h4 class="features-heading">Key Features:</h4>
+            <ul class="features-list">
+              <li><i class="fa-solid fa-check check-gold"></i> Project information</li>
+              <li><i class="fa-solid fa-check check-gold"></i> FAQs</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Support contact form / email</li>
+              <li><i class="fa-solid fa-check check-gold"></i> Usage guidance</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Help & Support Widget matching image -->
+          <div class="support-widget">
+            <div class="support-banner-header">
+              <div class="headphones-icon-circle">
+                <i class="fa-solid fa-headphones"></i>
+              </div>
+              <div class="support-banner-text">
+                <h3 class="support-q-title">Need Help?</h3>
+                <p class="support-q-sub">We're here for you!</p>
+              </div>
+            </div>
+
+            <div class="support-menu-list">
+              <!-- FAQs Button -->
+              <button class="support-action-row" onclick="openSupportModal('faqs')">
+                <span class="support-row-icon"><i class="fa-regular fa-circle-question"></i></span>
+                <span class="support-row-title">FAQs</span>
+                <span class="support-row-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+              </button>
+
+              <!-- Contact Support Button -->
+              <button class="support-action-row" onclick="openSupportModal('contact')">
+                <span class="support-row-icon"><i class="fa-regular fa-comment-dots"></i></span>
+                <span class="support-row-title">Contact Support</span>
+                <span class="support-row-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+              </button>
+
+              <!-- Project Info Button -->
+              <button class="support-action-row" onclick="openSupportModal('info')">
+                <span class="support-row-icon"><i class="fa-solid fa-circle-info"></i></span>
+                <span class="support-row-title">Project Info</span>
+                <span class="support-row-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==============================================
+       PAGE FOOTER (Matching image bottom design)
+       ============================================== -->
+  <footer class="poster-footer">
+    <div class="footer-top-slogan">
+      <h3 class="footer-slogan-text">Your Safety. Our Priority. <span class="heart-gold">💛</span></h3>
+    </div>
+
+    <div class="footer-bar-container">
+      <!-- Quick navigation buttons matching image -->
+      <div class="footer-nav-links">
+        <a href="#emergencySection" class="footer-nav-item">
+          <i class="fa-solid fa-shield-heart"></i>
+          <span>Emergency Services</span>
+        </a>
+        <a href="#reportSection" class="footer-nav-item">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Report Incident</span>
+        </a>
+        <a href="#directorySection" class="footer-nav-item">
+          <i class="fa-solid fa-address-book"></i>
+          <span>Contact Directory</span>
+        </a>
+        <a href="#homeHeader" class="footer-nav-item">
+          <i class="fa-solid fa-shield-cat"></i>
+          <span>Safe Campus</span>
+        </a>
+      </div>
+
+      <!-- Footer Badge Right matching image -->
+      <div class="footer-brand-badge">
+        <div class="badge-shield">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="badge-texts">
+          <div class="badge-title">Help at 2 A.M.</div>
+          <div class="badge-sub">Campus Emergency Help & Incident Reporting</div>
+          <div class="badge-code">LPU - 8086-27</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-note">
+      <p>© Lovely Professional University (LPU), Jalandhar - Delhi G.T. Road, Phagwara, Punjab 144411. Dedicated 24/7 Midnight Campus Student Safety Service.</p>
+    </div>
+  </footer>
+
+  <!-- ==============================================
+       MODALS & OVERLAYS
+       ============================================== -->
+
+  <!-- Emergency Dispatch & Call Simulation Modal -->
+  <div id="emergencyModal" class="modal-overlay hidden">
+    <div class="modal-card emergency-modal-card">
+      <button class="modal-close-btn" onclick="closeModal('emergencyModal')">&times;</button>
+      <div class="emerg-modal-header" id="emergModalHeader">
+        <div class="pulsing-call-ring">
+          <i class="fa-solid fa-phone-volume call-icon-anim"></i>
+        </div>
+        <h3 id="emergModalTitle">Ambulance - Medical Emergency</h3>
+        <p class="emerg-dispatch-status" id="emergModalSubtitle">Connecting directly to 24/7 Campus Dispatcher...</p>
+      </div>
+
+      <div class="emerg-modal-body">
+        <div class="dialing-number-box">
+          <span class="num-label">Campus Direct Line:</span>
+          <span class="num-value" id="emergModalPhone">+91-1824-501227</span>
+          <button class="copy-num-btn" onclick="copyPhoneNumber(document.getElementById('emergModalPhone').innerText)">
+            <i class="fa-regular fa-copy"></i> Copy
+          </button>
+        </div>
+
+        <div class="call-timer-box">
+          <span class="timer-dot"></span>
+          <span class="timer-text" id="callTimer">00:04</span>
+        </div>
+
+        <div class="quick-dispatch-actions">
+          <a href="tel:108" id="realCallBtn" class="real-call-btn">
+            <i class="fa-solid fa-phone"></i> Open Device Dialer
+          </a>
+          <button class="sms-sos-btn" onclick="triggerGpsSosBeacon()">
+            <i class="fa-solid fa-satellite-dish"></i> Send Instant GPS Beacon
+          </button>
+        </div>
+
+        <div class="dispatcher-note">
+          <i class="fa-solid fa-circle-info"></i> Stay calm. A campus patrol unit within 500m of your location has been automatically alerted.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incident Details View Modal (from Incident History) -->
+  <div id="reportDetailsModal" class="modal-overlay hidden">
+    <div class="modal-card report-details-card">
+      <button class="modal-close-btn" onclick="closeModal('reportDetailsModal')">&times;</button>
+      <div class="report-modal-header">
+        <div class="header-tag-pill" id="detailModalStatusPill">In Progress</div>
+        <h3 id="detailModalTitle">Incident Details</h3>
+        <span class="detail-id-txt" id="detailModalId">Tracking ID: INC-8941</span>
+      </div>
+
+      <div class="report-modal-body">
+        <div class="detail-row">
+          <span class="detail-label"><i class="fa-regular fa-calendar"></i> Reported On:</span>
+          <span class="detail-val" id="detailModalDate">Oct 14, 2024, 02:18 AM</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Location:</span>
+          <span class="detail-val" id="detailModalLocation">Block 34, Corridor Gate 2</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fa-solid fa-user-shield"></i> Reported By:</span>
+          <span class="detail-val" id="detailModalReporter">Anonymous Student</span>
+        </div>
+        <div class="detail-row description-row">
+          <span class="detail-label"><i class="fa-solid fa-align-left"></i> Description:</span>
+          <p class="detail-desc-text" id="detailModalDesc">
+            Suspicious aggressive shouting and harassment reported near Block 34 staircase at 2:15 AM. Patrol requested.
+          </p>
+        </div>
+
+        <!-- Investigation Timeline Tracker -->
+        <div class="investigation-timeline">
+          <h4 class="timeline-title">Action Timeline</h4>
+          <div class="timeline-steps">
+            <div class="t-step completed">
+              <span class="t-dot"></span>
+              <div class="t-content">
+                <strong>Incident Logged</strong>
+                <small>Received by Central Control</small>
+              </div>
+            </div>
+            <div class="t-step completed">
+              <span class="t-dot"></span>
+              <div class="t-content">
+                <strong>Patrol Dispatched</strong>
+                <small>Unit Charlie-3 En Route</small>
+              </div>
+            </div>
+            <div class="t-step active" id="timelineStepInvestigating">
+              <span class="t-dot"></span>
+              <div class="t-content">
+                <strong>Investigation / Action</strong>
+                <small>Warden & Security on site</small>
+              </div>
+            </div>
+            <div class="t-step" id="timelineStepResolved">
+              <span class="t-dot"></span>
+              <div class="t-content">
+                <strong>Resolved</strong>
+                <small>Report closed & logged</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & Support Unified Modal (FAQs / Contact / Info) -->
+  <div id="supportModal" class="modal-overlay hidden">
+    <div class="modal-card support-modal-card">
+      <button class="modal-close-btn" onclick="closeModal('supportModal')">&times;</button>
+      
+      <!-- Sub-view 1: FAQs -->
+      <div id="supportFaqView" class="support-subview hidden">
+        <div class="subview-header">
+          <i class="fa-regular fa-circle-question subview-icon"></i>
+          <h3>Frequently Asked Questions</h3>
+          <p>Quick answers to common questions about campus safety & emergency response.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-q-btn" onclick="toggleFaq(this)">
+              <span>What happens when I press an Emergency Service button at 2 A.M.?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Your call is directly bridged to the active 24/7 Campus Control Room and the specific unit (Ambulance / Security / Fire). Simultaneously, your nearest campus patrol guard is notified of the alert.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q-btn" onclick="toggleFaq(this)">
+              <span>Is my report genuinely anonymous if I check the anonymous box?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Yes, 100%. When checked, your name and roll number are scrubbed from the database report, and only the incident details and location are forwarded to security authorities.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q-btn" onclick="toggleFaq(this)">
+              <span>Who is stationed at the campus Health Centre during night hours?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              The LPU Uni-Hospital has round-the-clock emergency medical officers, resident nurses, trauma care staff, and dedicated ambulance drivers stationed 24 hours a day.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q-btn" onclick="toggleFaq(this)">
+              <span>Can day scholars or hostel visitors use this service?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Yes! Anyone physically present inside or around the Lovely Professional University campus can trigger emergency help or submit incident reports.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 2: Contact Support -->
+      <div id="supportContactView" class="support-subview hidden">
+        <div class="subview-header">
+          <i class="fa-regular fa-comment-dots subview-icon"></i>
+          <h3>Contact Campus Safety Support</h3>
+          <p>Send an inquiry or technical feedback to the Safety Department.</p>
+        </div>
+
+        <form class="support-contact-form" onsubmit="handleSupportFeedbackSubmit(event)">
+          <div class="form-group">
+            <label>Your Name / Student ID</label>
+            <input type="text" id="suppName" placeholder="Enter name or Roll No." required value="Sahil Kumar (12104523)">
+          </div>
+          <div class="form-group">
+            <label>Contact Email or Phone</label>
+            <input type="text" id="suppEmail" placeholder="Email / Phone" required value="sahil.12104523@lpu.in">
+          </div>
+          <div class="form-group">
+            <label>Subject / Topic</label>
+            <input type="text" id="suppSubject" placeholder="e.g., Query regarding hostel night pass or safety" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="suppMsg" rows="3" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="submit-report-btn">Send Message to Support</button>
+        </form>
+      </div>
+
+      <!-- Sub-view 3: Project Info -->
+      <div id="supportInfoView" class="support-subview hidden">
+        <div class="subview-header">
+          <i class="fa-solid fa-circle-info subview-icon"></i>
+          <h3>About "Help at 2 A.M."</h3>
+          <p>Lovely Professional University Safety & Rapid Emergency Response Initiative</p>
+        </div>
+
+        <div class="project-info-body">
+          <p>
+            <strong>Help at 2 A.M.</strong> is a dedicated student-centric campus safety platform created for the vibrant community of Lovely Professional University (LPU), Phagwara, Punjab.
+          </p>
+          <div class="info-stat-pills">
+            <div class="i-pill"><i class="fa-solid fa-bolt"></i> <strong>&lt; 3 mins</strong> Avg Response Time</div>
+            <div class="i-pill"><i class="fa-solid fa-user-shield"></i> <strong>250+</strong> Campus Night Patrols</div>
+            <div class="i-pill"><i class="fa-solid fa-camera"></i> <strong>3500+</strong> Smart CCTV Coverage</div>
+          </div>
+          <p>
+            Whether returning late from the Uni-Library, feeling anxious in the hostel, requiring urgent medical care, or reporting ragging and harassment, this system ensures every student has instantaneous, dignified, and decisive assistance.
+          </p>
+          <div class="initiative-badge-box">
+            <span>Initiative by: <strong>LPU Student Welfare Wing & Campus Security Command</strong></span>
+            <span class="badge-code-tag">ID: LPU-8086-27</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPwModal" class="modal-overlay hidden">
+    <div class="modal-card forgot-pw-card">
+      <button class="modal-close-btn" onclick="closeModal('forgotPwModal')">&times;</button>
+      <div class="forgot-header">
+        <i class="fa-solid fa-key gold-text"></i>
+        <h3>Password Recovery</h3>
+        <p>Enter your registered LPU email or Roll Number to receive a secure reset link.</p>
+      </div>
+      <form onsubmit="handleForgotPwSubmit(event)">
+        <div class="form-group">
+          <input type="text" id="forgotIdentifier" placeholder="LPU Email or Roll No." required>
+        </div>
+        <button type="submit" class="auth-submit-btn">Send Recovery Instructions</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Emergency SOS Button (Always Available) -->
+  <div class="floating-sos-container">
+    <button class="floating-sos-btn" id="floatingSosBtn" onclick="triggerFloatingSos()" title="Instant 2 A.M. SOS Alert">
+      <div class="sos-pulse-ring"></div>
+      <div class="sos-pulse-ring delay"></div>
+      <span class="sos-text">SOS</span>
+      <span class="sos-sub">2 AM HELP</span>
+    </button>
+  </div>
+
+  <!-- Leaflet JS for Map -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
